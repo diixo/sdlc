@@ -49,7 +49,7 @@ def main() -> None:
             "PreToolUse hook input did not contain tool_input.command.",
             file=sys.stderr,
         )
-        deny("Hook input did not contain a command; command denied.")
+        deny("Hook input did not contain tool_input.command; command denied.")
         return
 
     if any(pattern.search(command) for pattern in BLOCKED_PATTERNS):

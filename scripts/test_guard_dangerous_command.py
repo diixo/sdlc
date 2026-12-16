@@ -86,10 +86,12 @@ class GuardDangerousCommandTests(unittest.TestCase):
 
         self.assertEqual(result.returncode, 0)
         self.assertIn("did not contain tool_input.command", result.stderr)
+        hook_output = json.loads(result.stdout)["hookSpecificOutput"]
         self.assertEqual(
-            json.loads(result.stdout)["hookSpecificOutput"]["permissionDecision"],
+            hook_output["permissionDecision"],
             "deny",
         )
+        self.assertIn("tool_input.command", hook_output["permissionDecisionReason"])
 
 
 if __name__ == "__main__":
