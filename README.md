@@ -1,8 +1,22 @@
-# Starter kit for development with AI agents
+# Project name
 
-This repository sets up a repeatable Python development loop with Claude Code or Codex. You state the task and define what "done" means. The assistant makes the change, runs the tests, and prepares the result for review. You look at the code changes and the check results and decide whether the work is ready to merge.
+<!-- Replace this section with a description of your project. See "Adapting the template" below. -->
 
-The idea comes from the [Claude Code Pro course by FoxmindEd](https://foxminded.ua/claude-code-pro/). This adaptation uses Python instead of JavaScript. The first working example is a script that checks Bash and PowerShell commands before Claude Code runs them, together with its `unittest` tests. You can practice the development loop described below on this code.
+Describe what this project does, who it is for, and how to run it.
+
+## About this template
+
+This repository is a template for developing Python projects with an AI assistant, Claude Code or Codex, in a repeatable loop. You state the task and define what "done" means. The assistant makes the change, runs the tests, and prepares the result for review. You look at the code changes and the check results and decide whether the work is ready to merge.
+
+The template provides:
+
+- Shared rules for agents and people in [`AGENT_GUIDE.md`](AGENT_GUIDE.md)
+- Planning, verification, and review skills for both assistants
+- A read-only reviewer subagent for Claude Code
+- A Claude Code hook that blocks known destructive Bash and PowerShell commands, with tests
+- A GitHub Actions workflow that runs the tests on every push and pull request
+
+New to this workflow? Work through the [tutorial](docs/tutorial.md) first.
 
 ## Choose an assistant
 
@@ -32,13 +46,13 @@ Codex loads project settings only for a trusted repository. Before trusting it, 
 
 1. Install Python 3.10+ and choose Claude Code or Codex.
 2. Open this repository in VS Code or from your assistant's command line.
-3. Read the instructions for your assistant above. This kit needs no virtual environment and no extra Python packages.
+3. Read the instructions for your assistant above.
 4. Run the tests from the repository root:
 
    **Windows**
 
    ```powershell
-   py -3 -m unittest discover -s scripts -p "test_*.py" -v
+   py -3 -m unittest discover -s tests -p "test_*.py" -v
    ```
 
    If `py -3` does not find your Python installation, check the version with `python --version`. With Python 3.10+, you can run the same test command as `python -m unittest ...`.
@@ -46,42 +60,48 @@ Codex loads project settings only for a trusted repository. Before trusting it, 
    **macOS/Linux**
 
    ```sh
-   python3 -m unittest discover -s scripts -p "test_*.py" -v
+   python3 -m unittest discover -s tests -p "test_*.py" -v
    ```
 
 5. To get oriented, ask the assistant: "Read the project instructions and explain how the project is organized. Don't change anything."
 
-## First task in Claude Code
+## Working on a task
 
-When a hook request has no `tool_input.command` field, the script denies it. Originally, the developer diagnostics (`stderr`) named the missing field, but the reason shown to the user only said that the command was missing. Commit [`76780d8`](https://github.com/diixo/sdlc/commit/76780d8) fixed this. To work through the exercise yourself, all the way to a pull request (PR), start a branch from the commit before the fix:
+Each change goes through the same loop. In Claude Code:
 
-```sh
-git switch -c practice/denial-reason 21d6434
-```
+1. **State the task with `/plan`.** Name the files involved, the behavior you want, and how to tell it works. The assistant reads the code and tests and answers with acceptance criteria, the files to change, and the test that will demonstrate the behavior. Planning changes nothing.
 
-1. **State the task.** Send Claude Code the request below. The answer should include the acceptance criteria, where the change goes, and how to verify it.
+   > /plan Read `<files>`. `<What should change>`. Acceptance criteria: `<input>` gives `<expected result>`; `<existing behavior>` keeps working. Write a failing test first.
 
-   > Read the Python hook and its tests. Plan how to improve the denial reason. For the input `{"tool_input": {}}`, the decision must stay `deny`, and the `hookSpecificOutput.permissionDecisionReason` text must name the `tool_input.command` field. The ordinary command `git status --short` must still pass the check.
+2. **Implement test first.** Ask the assistant to write the test, run it, and confirm that it fails for the right reason before changing the code.
+3. **Verify with `/quality-gate`.** The assistant runs the relevant tests, inspects the full diff, and reports exactly which checks ran and how they ended.
+4. **Review.** Ask the assistant to give the `reviewer` subagent the acceptance criteria and the diff, including new files. Go through the findings and rerun the tests if the code changed.
+5. **Open a pull request.** Ask for a short description of the behavior before and after the change, plus the test results. Check CI before merging.
 
-2. **Ask for the implementation.** "Extend the existing missing-command test. Run it, confirm that the new assertion catches the problem, then change the denial reason text." A suitable test already exists in the [hook test suite](scripts/test_guard_dangerous_command.py).
-3. **Run `/quality-gate`.** Ask for the tests from [Getting started](#getting-started) and their output. Confirm that the test reads the denial reason from the hook's JSON response. Checking `stderr` alone would miss this bug.
-4. **Ask for a review.** "Give the `reviewer` subagent the acceptance criteria and the diff of the script and the test." Go through the findings with Claude and rerun the tests if the code changed. For the PR, ask for a short description of the behavior before and after the change, plus the test results. Once the PR is open, check its CI status before merging.
+In Codex, the same steps use `$plan`, `$quality-gate`, and `$reviewer`.
 
-In Codex, use the same task and acceptance criteria. Call `$plan` for the plan, `$quality-gate` after implementation, and `$reviewer` for the review.
+## Adapting the template
 
-## Next steps
+After creating a repository from this template:
 
-Right now the developer moves the task from planning to implementation to review by hand. The kit can grow in two steps.
+1. **Describe your project** in the first section of this README, and remove this section once you are done.
+2. **Put your code and tests in place.** Tests go in `tests/` as `test_*.py` files; the test command, [`AGENT_GUIDE.md`](AGENT_GUIDE.md), and [`ci.yml`](.github/workflows/ci.yml) all run `discover -s tests`. If you change the layout, for example to `src/` with an installable package, or switch to pytest, update the test command in all three places. A directory that `unittest` cannot import is skipped without a warning, so confirm the number of tests found in the output.
+3. **Check the hook's Python command** in [`.claude/settings.json`](.claude/settings.json) for your platform, as described under [Claude Code](#claude-code).
+4. **Add dependencies only when needed.** The template itself needs no virtual environment and no extra packages.
+5. **Decide about the tutorial.** [`docs/tutorial.md`](docs/tutorial.md) is safe to keep or delete; nothing else depends on it.
 
-1. Apply the same loop to the first real Python task. Add a link to the finished PR in this README, showing the task statement, the tests, and the review outcome.
-2. Based on that PR, add a template with acceptance criteria, verification commands, and reviewer findings. The author of the next change can use it to see what still needs checking before merge.
+To offer this repository as a template on GitHub, turn on **Settings → General → Template repository**.
 
-## Shared checks
+## Safety checks
 
-The Python hook is tested in `scripts/test_guard_dangerous_command.py`. GitHub Actions runs these tests on every push and pull request.
+The hook is tested in `tests/test_guard_dangerous_command.py`. GitHub Actions runs the tests on every push and pull request.
 
 The Claude hook checks commands from the Bash and PowerShell tools and blocks a limited list of known destructive commands. It is not a sandbox, and the list does not cover every dangerous command. Codex uses its own sandbox and approval rules. Neither replaces reviewing commands and changes yourself.
 
 ## Costs and secrets
 
 Cost depends on the assistant, the model, the context size, and the tools used. If your assistant supports a spending limit, set one there. Never commit API keys, tokens, or other secrets to the repository; use the assistant's own authentication or a secrets manager.
+
+## Credits
+
+The idea comes from the [Claude Code Pro course by FoxmindEd](https://foxminded.ua/claude-code-pro/). This adaptation uses Python instead of JavaScript.

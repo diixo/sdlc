@@ -106,7 +106,7 @@ class GuardDangerousCommandTests(unittest.TestCase):
     def test_allows_ordinary_development_commands(self) -> None:
         commands = (
             "git status --short",
-            "python -m unittest discover -s scripts",
+            "python -m unittest discover -s tests",
             "rm ./temporary-file.txt",
             "git push origin feature-branch",
         )

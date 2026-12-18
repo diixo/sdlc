@@ -25,6 +25,6 @@ These rules apply whether the repository is being changed with Claude Code, Code
 
 ## Repository checks
 
-- Windows: `py -3 -m unittest discover -s scripts -p "test_*.py" -v`
-- macOS/Linux: `python3 -m unittest discover -s scripts -p "test_*.py" -v`
+- Windows: `py -3 -m unittest discover -s tests -p "test_*.py" -v`
+- macOS/Linux: `python3 -m unittest discover -s tests -p "test_*.py" -v`
 - GitHub Actions runs the tests on pushes and pull requests.
