@@ -14,17 +14,25 @@ These rules apply whether the repository is being changed with Claude Code, Code
 - Prefer the smallest complete change and reuse existing project patterns.
 - Do not add dependencies unless the task needs them.
 - Do not expose secrets, disable checks, or run destructive commands.
-- Add or update tests for behavior changes and directly related documentation.
+- Write the test for a behavior change first and confirm it fails for the right reason; update directly related documentation.
 - Keep error handling explicit; do not hide failures behind success-shaped fallbacks.
+- Record important design decisions as ADRs (`docs/adr/0000-template.md`).
 
 ## Before handing off
 
-- Run the narrowest relevant tests, then broader checks if needed.
+- Run the narrowest relevant tests, then broader checks if needed, and check how many tests actually ran.
+- For behavior changes, do a mutation check: break the protected code on purpose, confirm the test fails, restore it.
 - Review the diff for regressions, accidental files, and unrelated changes.
-- Report what changed, which checks ran, and any remaining limitations.
+- Report what changed, the exact checks and their results, and any remaining limitations. Claim nothing the checks did not show.
+- Open pull requests with `.github/pull_request_template.md`.
 
 ## Repository checks
 
 - Windows: `py -3 -m unittest discover -s tests -p "test_*.py" -v`
 - macOS/Linux: `python3 -m unittest discover -s tests -p "test_*.py" -v`
-- GitHub Actions runs the tests on pushes and pull requests.
+- GitHub Actions runs the tests on pushes and pull requests. On failure, the first errors appear as annotations (`tools/ci-annotate.sh`), readable with `gh run view <run-id>` even without admin rights to the job logs.
+
+## Working with GitHub
+
+- Use the `gh` CLI for pull requests, CI status and logs (`gh run watch`, `gh run view --log-failed`). Unauthenticated API calls are limited to 60 per hour, which polling CI exhausts quickly.
+- The command safety hook also inspects commit messages passed on the command line; a message that mentions a destructive command is blocked. Write such messages to a file and commit with `git commit -F <file>`.

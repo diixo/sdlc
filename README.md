@@ -14,7 +14,8 @@ The template provides:
 - Planning, verification, and review skills for both assistants
 - A read-only reviewer subagent for Claude Code
 - A Claude Code hook that blocks known destructive Bash and PowerShell commands, with tests
-- A GitHub Actions workflow that runs the tests on every push and pull request
+- A GitHub Actions workflow that runs the tests on every push and pull request, with failures reported as annotations
+- Pull request and architecture decision record (ADR) templates
 
 New to this workflow? Work through the [tutorial](docs/tutorial.md) first.
 
