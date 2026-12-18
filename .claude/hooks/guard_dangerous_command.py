@@ -12,8 +12,12 @@ BLOCKED_PATTERNS = (
     re.compile(r"\bgit\s+push\b[^\n]*--force(?:-with-lease)?\b", re.IGNORECASE),
     re.compile(r"\brm\s+-[^\n]*r[^\n]*f(?:[^\n]*)\b", re.IGNORECASE),
     re.compile(r"\brmdir\s+\/s\b", re.IGNORECASE),
+    # PowerShell Remove-Item and its aliases, with -Recurse and -Force
+    # written in full or as any unambiguous abbreviation (-r, -fo, ...).
     re.compile(
-        r"\bRemove-Item\b(?=[^\n]*\s-Recurse\b)(?=[^\n]*\s-Force\b)[^\n]*",
+        r"\b(?:Remove-Item|rm|del|erase|ri|rd|rmdir)\b"
+        r"(?=[^\n]*\s-(?:r|re|rec|recu|recur|recurs|recurse)\b)"
+        r"(?=[^\n]*\s-(?:fo|for|forc|force)\b)",
         re.IGNORECASE,
     ),
     re.compile(r"\bformat(?:\.com)?\s+[a-z]:", re.IGNORECASE),

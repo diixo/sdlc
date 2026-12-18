@@ -13,7 +13,7 @@ Claude Code читает [`CLAUDE.md`](CLAUDE.md) и настройки прое
 - Правила: [`CLAUDE.md`](CLAUDE.md) и [`AGENT_GUIDE.md`](AGENT_GUIDE.md)
 - Skills: [планирование](.claude/skills/plan/SKILL.md) и [проверка изменений](.claude/skills/quality-gate/SKILL.md)
 - Ревьюер: `.claude/agents/reviewer.md`
-- Hook безопасности Bash: `.claude/settings.json` запускает `.claude/hooks/guard_dangerous_command.py`
+- Hook безопасности команд (Bash и PowerShell): `.claude/settings.json` запускает `.claude/hooks/guard_dangerous_command.py`
 
 Открой Claude Code из корня репозитория. В [настройках hook](.claude/settings.json) скрипт запускается через `py -3`. Если в твоём окружении Python 3.10+ доступен как `python` или `python3`, подставь это имя вместо `py -3` в команду hook. Например, для Linux команда будет `python3 .claude/hooks/guard_dangerous_command.py`.
 
@@ -76,7 +76,7 @@ Codex загружает настройки проекта только для �
 
 Для Python hook есть тесты в `scripts/test_guard_dangerous_command.py`. GitHub Actions запускает их при push и создании pull request.
 
-Claude hook блокирует ограниченный список известных разрушительных Bash-команд. Это не sandbox, и список не охватывает все опасные команды. Codex использует собственные sandbox и правила подтверждения. Ни один из вариантов не заменяет проверку команд и изменений.
+Claude hook проверяет команды инструментов Bash и PowerShell и блокирует ограниченный список известных разрушительных команд. Это не sandbox, и список не охватывает все опасные команды. Codex использует собственные sandbox и правила подтверждения. Ни один из вариантов не заменяет проверку команд и изменений.
 
 ## Расходы и секреты
 
