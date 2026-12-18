@@ -11,4 +11,4 @@ Claude Code-specific setup:
 
 For a Python change that needs a plan, use the project `plan` skill to identify the acceptance criteria and the test that will demonstrate the requested behavior. After implementation, use `quality-gate` to run the relevant checks. For a review, give the `reviewer` subagent the acceptance criteria and the diff, including any new files. Address actionable findings and rerun the affected checks before reporting the result.
 
-See the [worked task in the README](README.md#первая-задача-в-claude-code) for an example using the command safety hook and its Python tests.
+See the [worked task in the README](README.md#first-task-in-claude-code) for an example using the command safety hook and its Python tests.

@@ -1,39 +1,39 @@
-# Стартовый набор для разработки с ИИ-агентами
+# Starter kit for development with AI agents
 
-Здесь мы собираем повторяемый цикл разработки на Python с Claude Code или Codex. Ты ставишь задачу и задаёшь критерий готовности. Помощник вносит изменение, запускает тесты и готовит результат к ревью. По изменениям в коде и результатам проверок ты решаешь, готова ли работа к слиянию.
+This repository sets up a repeatable Python development loop with Claude Code or Codex. You state the task and define what "done" means. The assistant makes the change, runs the tests, and prepares the result for review. You look at the code changes and the check results and decide whether the work is ready to merge.
 
-Идея взята из курса [Claude Code Pro от FoxmindEd](https://foxminded.ua/claude-code-pro/). В этой адаптации вместо JavaScript используется Python. Первый рабочий пример — скрипт, который проверяет Bash-команду перед запуском в Claude Code, и его тесты на `unittest`. На этом же коде можно пройти цикл разработки, описанный ниже.
+The idea comes from the [Claude Code Pro course by FoxmindEd](https://foxminded.ua/claude-code-pro/). This adaptation uses Python instead of JavaScript. The first working example is a script that checks Bash and PowerShell commands before Claude Code runs them, together with its `unittest` tests. You can practice the development loop described below on this code.
 
-## Выбери помощника
+## Choose an assistant
 
 ### Claude Code
 
-Claude Code читает [`CLAUDE.md`](CLAUDE.md) и настройки проекта из `.claude/`.
+Claude Code reads [`CLAUDE.md`](CLAUDE.md) and the project settings in `.claude/`.
 
-- Правила: [`CLAUDE.md`](CLAUDE.md) и [`AGENT_GUIDE.md`](AGENT_GUIDE.md)
-- Skills: [планирование](.claude/skills/plan/SKILL.md) и [проверка изменений](.claude/skills/quality-gate/SKILL.md)
-- Ревьюер: `.claude/agents/reviewer.md`
-- Hook безопасности команд (Bash и PowerShell): `.claude/settings.json` запускает `.claude/hooks/guard_dangerous_command.py`
+- Rules: [`CLAUDE.md`](CLAUDE.md) and [`AGENT_GUIDE.md`](AGENT_GUIDE.md)
+- Skills: [planning](.claude/skills/plan/SKILL.md) and [change verification](.claude/skills/quality-gate/SKILL.md)
+- Reviewer: `.claude/agents/reviewer.md`
+- Command safety hook (Bash and PowerShell): `.claude/settings.json` runs `.claude/hooks/guard_dangerous_command.py`
 
-Открой Claude Code из корня репозитория. В [настройках hook](.claude/settings.json) скрипт запускается через `py -3`. Если в твоём окружении Python 3.10+ доступен как `python` или `python3`, подставь это имя вместо `py -3` в команду hook. Например, для Linux команда будет `python3 .claude/hooks/guard_dangerous_command.py`.
+Open Claude Code from the repository root. The [hook settings](.claude/settings.json) run the script with `py -3`. If Python 3.10+ is available as `python` or `python3` in your environment, use that name instead of `py -3` in the hook command. On Linux, for example, the command is `python3 .claude/hooks/guard_dangerous_command.py`.
 
 ### Codex
 
-Codex читает [`AGENTS.md`](AGENTS.md) и настройки проекта из `.codex/`.
+Codex reads [`AGENTS.md`](AGENTS.md) and the project settings in `.codex/`.
 
-- Правила: [`AGENTS.md`](AGENTS.md) и [`AGENT_GUIDE.md`](AGENT_GUIDE.md)
-- Настройки проекта: `.codex/config.toml` использует режим подтверждения по запросу и sandbox с доступом на запись только в рабочую папку
-- Skills: `.agents/skills/` — вызывай `$plan`, `$quality-gate` или `$reviewer`
-- Codex не запускает Claude Code hook. У него свои отдельные sandbox и запросы подтверждения.
+- Rules: [`AGENTS.md`](AGENTS.md) and [`AGENT_GUIDE.md`](AGENT_GUIDE.md)
+- Project settings: `.codex/config.toml` uses on-request approvals and a sandbox that can write only to the workspace
+- Skills: `.agents/skills/`; invoke them with `$plan`, `$quality-gate`, or `$reviewer`
+- Codex does not run the Claude Code hook. It has its own sandbox and approval prompts.
 
-Codex загружает настройки проекта только для доверенного репозитория. Перед включением прочитай настройки и внимательно проверь запрос на доверие.
+Codex loads project settings only for a trusted repository. Before trusting it, read the settings and review the trust prompt carefully.
 
-## С чего начать
+## Getting started
 
-1. Установи Python 3.10+ и выбери Claude Code или Codex.
-2. Открой этот репозиторий в VS Code или из командной строки выбранного помощника.
-3. Прочитай инструкции для своего помощника выше. Для этого набора не нужны виртуальное окружение и дополнительные Python-пакеты.
-4. Запусти тесты из корня репозитория:
+1. Install Python 3.10+ and choose Claude Code or Codex.
+2. Open this repository in VS Code or from your assistant's command line.
+3. Read the instructions for your assistant above. This kit needs no virtual environment and no extra Python packages.
+4. Run the tests from the repository root:
 
    **Windows**
 
@@ -41,7 +41,7 @@ Codex загружает настройки проекта только для �
    py -3 -m unittest discover -s scripts -p "test_*.py" -v
    ```
 
-   Если `py -3` не находит установленный Python, проверь версию командой `python --version`. Для Python 3.10+ ту же команду тестов можно начать с `python -m unittest`.
+   If `py -3` does not find your Python installation, check the version with `python --version`. With Python 3.10+, you can run the same test command as `python -m unittest ...`.
 
    **macOS/Linux**
 
@@ -49,35 +49,39 @@ Codex загружает настройки проекта только для �
    python3 -m unittest discover -s scripts -p "test_*.py" -v
    ```
 
-5. Для знакомства попроси помощника: «Прочитай инструкции проекта и объясни, как он устроен. Ничего не меняй».
+5. To get oriented, ask the assistant: "Read the project instructions and explain how the project is organized. Don't change anything."
 
-## Первая задача в Claude Code
+## First task in Claude Code
 
-Если в запросе к hook отсутствует поле `tool_input.command`, скрипт уже отклоняет запрос. В диагностике для разработчика (`stderr`) указано имя поля, а в причине отказа для пользователя сказано лишь, что команда отсутствует. На этом примере можно пройти весь путь до pull request (PR).
+When a hook request has no `tool_input.command` field, the script denies it. Originally, the developer diagnostics (`stderr`) named the missing field, but the reason shown to the user only said that the command was missing. Commit [`76780d8`](https://github.com/diixo/sdlc/commit/76780d8) fixed this. To work through the exercise yourself, all the way to a pull request (PR), start a branch from the commit before the fix:
 
-1. **Поставь задачу.** Отправь Claude Code запрос ниже. В ответе должны быть критерий приёмки, место изменения и способ его проверить.
+```sh
+git switch -c practice/denial-reason 21d6434
+```
 
-   > Прочитай Python hook и его тесты. Составь план, как улучшить причину отказа. Для входа `{"tool_input": {}}` решение должно остаться `deny`, а текст `hookSpecificOutput.permissionDecisionReason` должен назвать поле `tool_input.command`. Обычная команда `git status --short` должна по-прежнему проходить проверку.
+1. **State the task.** Send Claude Code the request below. The answer should include the acceptance criteria, where the change goes, and how to verify it.
 
-2. **Попроси реализовать план.** «Дополни существующий тест на отсутствие команды. Запусти его, убедись, что новая проверка выявляет проблему, затем измени текст причины отказа». Подходящий тест уже есть в [наборе тестов hook](scripts/test_guard_dangerous_command.py).
-3. **Запусти `/quality-gate`.** Попроси выполнить тесты из раздела «С чего начать» и показать результат. Проверь, что тест читает причину отказа из JSON-ответа hook. Проверка одного лишь `stderr` пропустила бы эту ошибку.
-4. **Попроси ревью.** «Передай субагенту `reviewer` критерий приёмки и diff скрипта и теста». Разбери замечания с Claude и повтори тесты, если код изменился. Для PR попроси краткое описание поведения до и после правки и результат тестов. После открытия PR проверь статус CI перед слиянием.
+   > Read the Python hook and its tests. Plan how to improve the denial reason. For the input `{"tool_input": {}}`, the decision must stay `deny`, and the `hookSpecificOutput.permissionDecisionReason` text must name the `tool_input.command` field. The ordinary command `git status --short` must still pass the check.
 
-В Codex можно взять ту же задачу и критерий приёмки. Для плана вызови `$plan`, после реализации — `$quality-gate`, для ревью — `$reviewer`.
+2. **Ask for the implementation.** "Extend the existing missing-command test. Run it, confirm that the new assertion catches the problem, then change the denial reason text." A suitable test already exists in the [hook test suite](scripts/test_guard_dangerous_command.py).
+3. **Run `/quality-gate`.** Ask for the tests from [Getting started](#getting-started) and their output. Confirm that the test reads the denial reason from the hook's JSON response. Checking `stderr` alone would miss this bug.
+4. **Ask for a review.** "Give the `reviewer` subagent the acceptance criteria and the diff of the script and the test." Go through the findings with Claude and rerun the tests if the code changed. For the PR, ask for a short description of the behavior before and after the change, plus the test results. Once the PR is open, check its CI status before merging.
 
-## Дальнейшее развитие
+In Codex, use the same task and acceptance criteria. Call `$plan` for the plan, `$quality-gate` after implementation, and `$reviewer` for the review.
 
-Сейчас разработчик передаёт задачу от планирования к реализации и ревью вручную. Дальше набор можно развивать в два шага.
+## Next steps
 
-1. Применить тот же цикл к первой прикладной Python-задаче. Сохранить в README ссылку на завершённый PR, где видны постановка, тесты и результат ревью.
-2. По опыту этого PR добавить шаблон с критериями приёмки, командами проверки и замечаниями ревьюера. По нему автор следующего изменения сможет понять, что осталось проверить перед слиянием.
+Right now the developer moves the task from planning to implementation to review by hand. The kit can grow in two steps.
 
-## Общая проверка
+1. Apply the same loop to the first real Python task. Add a link to the finished PR in this README, showing the task statement, the tests, and the review outcome.
+2. Based on that PR, add a template with acceptance criteria, verification commands, and reviewer findings. The author of the next change can use it to see what still needs checking before merge.
 
-Для Python hook есть тесты в `scripts/test_guard_dangerous_command.py`. GitHub Actions запускает их при push и создании pull request.
+## Shared checks
 
-Claude hook проверяет команды инструментов Bash и PowerShell и блокирует ограниченный список известных разрушительных команд. Это не sandbox, и список не охватывает все опасные команды. Codex использует собственные sandbox и правила подтверждения. Ни один из вариантов не заменяет проверку команд и изменений.
+The Python hook is tested in `scripts/test_guard_dangerous_command.py`. GitHub Actions runs these tests on every push and pull request.
 
-## Расходы и секреты
+The Claude hook checks commands from the Bash and PowerShell tools and blocks a limited list of known destructive commands. It is not a sandbox, and the list does not cover every dangerous command. Codex uses its own sandbox and approval rules. Neither replaces reviewing commands and changes yourself.
 
-Стоимость зависит от помощника, модели, контекста и используемых инструментов. Если доступен лимит расходов, настрой его в самом помощнике. Не добавляй API-ключи, токены и другие секреты в репозиторий — используй авторизацию помощника или хранилище секретов.
+## Costs and secrets
+
+Cost depends on the assistant, the model, the context size, and the tools used. If your assistant supports a spending limit, set one there. Never commit API keys, tokens, or other secrets to the repository; use the assistant's own authentication or a secrets manager.
