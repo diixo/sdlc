@@ -4,7 +4,7 @@ This tutorial walks through one complete development loop on the template's own 
 
 ## The task
 
-When a hook request has no `tool_input.command` field, the script denies it. Originally, the developer diagnostics (`stderr`) named the missing field, but the reason shown to the user only said that the command was missing. Commit [`76780d8`](https://github.com/diixo/sdlc/commit/76780d8) fixed this.
+When a hook request has no `tool_input.command` field, the script denies it. Originally, the developer diagnostics (`stderr`) named the missing field, but the reason shown to the user only said that the command was missing. Commit [`008deea`](https://github.com/diixo/sdlc/commit/008deea) fixed this.
 
 To work through the exercise yourself, all the way to a pull request (PR), clone the original repository and start a branch from the commit before the fix. A repository created from the template does not have this history.
 
@@ -30,7 +30,7 @@ In Codex, use the same task and acceptance criteria. Call `$plan` for the plan, 
 
 ## A second worked example
 
-Commit [`1c6d71b`](https://github.com/diixo/sdlc/commit/1c6d71b) went through the same loop. The hook originally ran only for the Bash tool, so destructive commands sent through the PowerShell tool were never checked. The acceptance criteria were:
+Commit [`283a4ba`](https://github.com/diixo/sdlc/commit/283a4ba) went through the same loop. The hook originally ran only for the Bash tool, so destructive commands sent through the PowerShell tool were never checked. The acceptance criteria were:
 
 - The guard's matcher in `.claude/settings.json` covers both the Bash and PowerShell tools.
 - A PowerShell call such as `Remove-Item C:\data -Recurse -Force` is denied.
