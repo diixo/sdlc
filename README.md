@@ -96,7 +96,7 @@ To offer this repository as a template on GitHub, turn on **Settings → General
 
 The hook is tested in `tests/test_guard_dangerous_command.py`. GitHub Actions runs the tests on every push and pull request.
 
-The Claude hook checks commands from the Bash and PowerShell tools and blocks a limited list of known destructive commands. It is not a sandbox, and the list does not cover every dangerous command. Codex uses its own sandbox and approval rules. Neither replaces reviewing commands and changes yourself.
+The Claude hook checks commands from the Bash and PowerShell tools and blocks a limited list of known destructive commands. It splits the command into simple commands and arguments (including subshells, command substitutions, script blocks and quoted commands such as `bash -c "..."`), and denies commands longer than 200,000 characters instead of checking them, so it always answers within its timeout. It is not a sandbox, and the list does not cover every dangerous command. Codex uses its own sandbox and approval rules. Neither replaces reviewing commands and changes yourself.
 
 ## Costs and secrets
 
