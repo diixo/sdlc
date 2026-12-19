@@ -1,6 +1,6 @@
 <!-- SDLC template branding: replace or remove this block when adapting the template. -->
 <p align="center">
-  <img src="docs/template/assets/sdlc-logo.svg" alt="SDLC template logo" width="240">
+  <img src="docs/template/assets/sdlc-logo.svg" alt="SDLC template logo" width="360">
 </p>
 
 # Project name
