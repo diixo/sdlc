@@ -1,3 +1,8 @@
+<!-- SDLC template branding: replace or remove this block when adapting the template. -->
+<p align="center">
+  <img src="docs/template/assets/sdlc-logo.svg" alt="SDLC template logo" width="240">
+</p>
+
 # Project name
 
 <!-- Replace this section with a description of your project. See "Adapting the template" below. -->
@@ -90,6 +95,7 @@ After creating a repository from this template:
 3. **Check the hook's Python command** in [`.claude/settings.json`](.claude/settings.json) for your platform, as described under [Claude Code](#claude-code).
 4. **Add dependencies only when needed.** The template itself needs no virtual environment and no extra packages.
 5. **Decide about the tutorial.** [`docs/tutorial.md`](docs/tutorial.md) is safe to keep or delete; nothing else depends on it.
+6. **Replace the template branding.** The logo at the top of this README belongs to the SDLC template. Replace or remove its marked HTML block, then delete [`docs/template/`](docs/template/README.md) if you do not need the original branding. Keep your own project logos separately, for example in `docs/assets/`. GitHub copies the template's files into new repositories, so this cleanup is manual.
 
 To offer this repository as a template on GitHub, turn on **Settings → General → Template repository**.
 
